@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Brief — Namozov Production</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f0f0ec; color: #1a1a1a; min-height: 100vh; padding: 2rem 1rem; }
+.container { max-width: 660px; margin: 0 auto; }
+.header { background: linear-gradient(135deg, #1a6b4a 0%, #0d4a33 100%); border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 14px; color: #fff; position: relative; overflow: hidden; }
+.header::after { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; background: rgba(255,255,255,0.06); border-radius: 50%; }
+.header::before { content: ''; position: absolute; bottom: -60px; left: -20px; width: 140px; height: 140px; background: rgba(255,255,255,0.04); border-radius: 50%; }
+.header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; position: relative; z-index: 1; }
+.header p { font-size: 14px; opacity: 0.88; line-height: 1.7; position: relative; z-index: 1; }
+.header .badge { display: inline-block; background: rgba(255,255,255,0.15); padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 500; margin-bottom: 12px; position: relative; z-index: 1; }
+.lang-switch { display: flex; gap: 0; position: relative; z-index: 2; margin-bottom: 16px; width: fit-content; border-radius: 8px; overflow: hidden; border: 1.5px solid rgba(255,255,255,0.25); }
+.lang-btn { padding: 7px 18px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; font-family: 'Plus Jakarta Sans', sans-serif; transition: all 0.2s; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); }
+.lang-btn.active { background: rgba(255,255,255,0.22); color: #fff; }
+.lang-btn:hover { background: rgba(255,255,255,0.15); }
+.section { background: #fff; border-radius: 12px; padding: 1.75rem 2rem; margin-bottom: 14px; border: 1px solid rgba(0,0,0,0.06); }
+.section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.section-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.section-title { font-size: 17px; font-weight: 600; color: #1a1a1a; }
+.section-desc { font-size: 13px; color: #777; margin-bottom: 1.5rem; line-height: 1.5; padding-left: 42px; }
+.question { margin-bottom: 1.5rem; }
+.question:last-child { margin-bottom: 0; }
+.q-num { font-size: 11px; font-weight: 600; color: #1a6b4a; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.q-label { font-size: 14px; font-weight: 500; margin-bottom: 6px; display: block; line-height: 1.5; color: #1a1a1a; }
+.q-label .req { color: #d44; margin-left: 2px; }
+.q-hint { font-size: 12px; color: #999; margin-bottom: 8px; line-height: 1.4; }
+input[type="text"], textarea { width: 100%; border: 1.5px solid #e5e5e0; border-radius: 8px; padding: 11px 14px; font-size: 14px; font-family: 'Plus Jakarta Sans', sans-serif; color: #1a1a1a; background: #fff; transition: all 0.2s; }
+input[type="text"]:hover, textarea:hover { border-color: #ccc; }
+input[type="text"]:focus, textarea:focus { outline: none; border-color: #1a6b4a; box-shadow: 0 0 0 3px rgba(26,107,74,0.08); }
+textarea { min-height: 84px; resize: vertical; line-height: 1.6; }
+.radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 6px; }
+.radio-item, .checkbox-item { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; line-height: 1.4; padding: 8px 12px; border-radius: 8px; border: 1.5px solid #e5e5e0; transition: all 0.15s; background: #fff; }
+.radio-item:hover, .checkbox-item:hover { border-color: #1a6b4a; background: #f8faf9; }
+.radio-item input, .checkbox-item input { accent-color: #1a6b4a; width: 16px; height: 16px; flex-shrink: 0; }
+.footer { text-align: center; padding: 1.5rem 0 0.5rem; }
+.footer p { font-size: 12px; color: #aaa; }
+.footer .brand { color: #1a6b4a; font-weight: 600; }
+.progress-bar { background: #e5e5e0; height: 4px; border-radius: 2px; margin-bottom: 14px; overflow: hidden; position: sticky; top: 0; z-index: 10; }
+.progress-fill { height: 100%; width: 0%; background: #1a6b4a; border-radius: 2px; transition: width 0.4s ease; }
+.icon-product { background: #fff3e6; color: #c67a1a; }
+.icon-audience { background: #eef0fb; color: #4a5ab7; }
+.icon-competitor { background: #fce9e9; color: #b74a4a; }
+.icon-sales { background: #e6f5fb; color: #1a8db7; }
+.icon-goals { background: #edf5f1; color: #1a6b4a; }
+.icon-content { background: #fef4ea; color: #b78a1a; }
+.icon-extra { background: #f0f0ec; color: #666; }
+.submit-btn { display: block; width: 100%; padding: 14px; background: #1a6b4a; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer; transition: all 0.2s; margin-top: 8px; }
+.submit-btn:hover { background: #15573d; }
+.submit-btn:active { transform: scale(0.98); }
+.success-msg { display: none; }
+@media (max-width: 600px) { body { padding: 1rem 0.5rem; } .section { padding: 1.25rem 1.25rem; } .header { padding: 2rem 1.5rem; } .section-desc { padding-left: 0; } }
+</style>
+</head>
+<body>
+
+<div class="container" id="formContainer">
+  <div class="header">
+    <div class="lang-switch">
+      <button class="lang-btn active" id="btn-uz" onclick="setLang('uz')">O'zbekcha</button>
+      <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">Русский</button>
+    </div>
+    <div class="badge">Performance Marketing + SMM</div>
+    <h1 id="h-title">Marketing Brief</h1>
+    <p id="h-desc">Strategiyani to'g'ri ishlab chiqish uchun quyidagi savollarga to'liq va aniq javob bering.</p>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+  <!-- ===== SECTION 1: Mahsulot va narx ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-product"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/></svg></div>
+      <div class="section-title t-sec1-title">Mahsulot va narx siyosati</div>
+    </div>
+    <div class="section-desc t-sec1-desc">Kotejlar haqida batafsil ma'lumot</div>
+
+    <div class="question"><div class="q-num t-q1n">Savol 1</div><label class="q-label t-q1">Kompaniya qaysi segment(lar)da ishlaydi?<span class="req">*</span></label>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="1" value="Ekonom"> <span class="t-q1a">Ekonom kotejlar</span></label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="1" value="O'rta segment"> <span class="t-q1b">O'rta segment kotejlar</span></label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="1" value="Premium"> <span class="t-q1c">Premium / lux kotejlar</span></label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="1" value="Townhouse"> <span class="t-q1d">Townhouse / kvartira kompleks</span></label>
+      </div>
+    </div>
+    <div class="question"><div class="q-num t-q2n">Savol 2</div><label class="q-label t-q2">Qanday turdagi kotejlar qurasiz? (xonalar soni, maydon, qavatlar)<span class="req">*</span></label><textarea placeholder="Masalan: 2 qavatli, 4 xonali, 120 m²" class="track ph-q2" data-q="2"></textarea></div>
+    <div class="question"><div class="q-num t-q3n">Savol 3</div><label class="q-label t-q3">Narx diapazoni qancha? (eng arzon — eng qimmat)<span class="req">*</span></label><textarea placeholder="Masalan: $45,000 dan $150,000 gacha" class="track ph-q3" data-q="3"></textarea></div>
+    <div class="question"><div class="q-num t-q4n">Savol 4</div><label class="q-label t-q4">Bo'lib to'lash / ipoteka / kredit imkoniyati bormi?<span class="req">*</span></label>
+      <div class="radio-group">
+        <label class="radio-item"><input type="radio" name="q4" class="track" data-q="4" value="O'z tizim"> <span class="t-q4a">Ha, o'zimizning bo'lib to'lash tizimimiz bor</span></label>
+        <label class="radio-item"><input type="radio" name="q4" class="track" data-q="4" value="Bank ipotekasi"> <span class="t-q4b">Ha, bank ipotekasi bilan ishlaymiz</span></label>
+        <label class="radio-item"><input type="radio" name="q4" class="track" data-q="4" value="Ikkalasi"> <span class="t-q4c">Ikkalasi ham bor</span></label>
+        <label class="radio-item"><input type="radio" name="q4" class="track" data-q="4" value="Faqat to'liq"> <span class="t-q4d">Yo'q, faqat to'liq to'lov</span></label>
+      </div>
+    </div>
+    <div class="question"><div class="q-num t-q5n">Savol 5</div><label class="q-label t-q5">Bo'lib to'lash shartlari qanday? (muddat, boshlang'ich to'lov, foiz)<span class="req">*</span></label><textarea placeholder="Javobingiz" class="track ph-def" data-q="5"></textarea></div>
+    <div class="question"><div class="q-num t-q6n">Savol 6</div><label class="q-label t-q6">Qurilish muddati qancha? (shartnomadan topshirishgacha)<span class="req">*</span></label><input type="text" placeholder="Masalan: 6-8 oy" class="track ph-q6" data-q="6"></div>
+    <div class="question"><div class="q-num t-q7n">Savol 7</div><label class="q-label t-q7">Qanday kafolatlar berasiz?<span class="req">*</span></label><textarea placeholder="Javobingiz" class="track ph-def" data-q="7"></textarea></div>
+    <div class="question"><div class="q-num t-q8n">Savol 8</div><label class="q-label t-q8">Narxga nima kiradi? (yer, kommunikatsiya, mebel, ta'mirlash)<span class="req">*</span></label><textarea placeholder="Batafsil yozing" class="track ph-q8" data-q="8"></textarea></div>
+    <div class="question"><div class="q-num t-q9n">Savol 9</div><label class="q-label t-q9">Eng ko'p sotiladigan (mashhur) kotej turi qaysi?<span class="req">*</span></label><textarea placeholder="Javobingiz" class="track ph-def" data-q="9"></textarea></div>
+  </div>
+
+  <!-- ===== SECTION 2: Maqsadli auditoriya ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-audience"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0113 0"/></svg></div>
+      <div class="section-title t-sec2-title">Maqsadli auditoriya</div>
+    </div>
+    <div class="section-desc t-sec2-desc">Kimga sotasiz va ularning xususiyatlari</div>
+
+    <div class="question"><div class="q-num t-q10n">Savol 10</div><label class="q-label t-q10">Asosiy xaridor kimlar? (yosh, jinsi, kasbi, oilaviy holati)<span class="req">*</span></label><textarea placeholder="Javobingiz" class="track ph-def" data-q="10"></textarea></div>
+    <div class="question"><div class="q-num t-q11n">Savol 11</div><label class="q-label t-q11">Xaridorlar odatda qayerda yashaydi hozir?<span class="req">*</span></label>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="11" value="Toshkent shahri"> <span class="t-q11a">Toshkent shahri (ko'p qavatli uy)</span></label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="11" value="Toshkent viloyati"> <span class="t-q11b">Toshkent viloyati</span></label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="11" value="Boshqa viloyatlar"> <span class="t-q11c">Boshqa viloyatlardan ko'chib kelmoqchi</span></label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="11" value="Chet eldan"> <span class="t-q11d">Chet eldan qaytganlar</span></label>
+      </div>
+    </div>
+    <div class="question"><div class="q-num t-q12n">Savol 12</div><label class="q-label t-q12">Xaridor qanday muammoni hal qilmoqchi? Nima uchun kotej oladi?<span class="req">*</span></label><textarea placeholder="Masalan: kvartiradan chiqib kengroq joyga ko'chmoqchi..." class="track ph-q12" data-q="12"></textarea></div>
+    <div class="question"><div class="q-num t-q13n">Savol 13</div><label class="q-label t-q13">Xaridor qaror qabul qilishda eng ko'p nimadan qo'rqadi?<span class="req">*</span></label><textarea placeholder="Masalan: sifatga ishonchsizlik, muddat buzilishi..." class="track ph-q13" data-q="13"></textarea></div>
+    <div class="question"><div class="q-num t-q14n">Savol 14</div><label class="q-label t-q14">Xaridorlar odatda qaysi kanallar orqali sizni topadi?<span class="req">*</span></label><textarea placeholder="Masalan: Instagram, tanishlar orqali, Google..." class="track ph-q14" data-q="14"></textarea></div>
+    <div class="question"><div class="q-num t-q15n">Savol 15</div><label class="q-label t-q15">Xaridor sizni tanlashdan oldin odatda nechta kompaniyani solishtiradi?<span class="req">*</span></label>
+      <div class="radio-group">
+        <label class="radio-item"><input type="radio" name="q15" class="track" data-q="15" value="1-2 ta"> 1-2 ta</label>
+        <label class="radio-item"><input type="radio" name="q15" class="track" data-q="15" value="3-5 ta"> 3-5 ta</label>
+        <label class="radio-item"><input type="radio" name="q15" class="track" data-q="15" value="5+"> <span class="t-q15c">5 tadan ko'p</span></label>
+        <label class="radio-item"><input type="radio" name="q15" class="track" data-q="15" value="Bilmayman"> <span class="t-q15d">Bilmayman</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 3: Raqobat ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-competitor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <div class="section-title t-sec3-title">Raqobat muhiti</div>
+    </div>
+    <div class="section-desc t-sec3-desc">Bozordagi holatingiz va raqobatchilar</div>
+
+    <div class="question"><div class="q-num t-q16n">Savol 16</div><label class="q-label t-q16">Asosiy raqobatchilaringiz kimlar? (3-5 ta kompaniya nomi)<span class="req">*</span></label><textarea placeholder="Javobingiz" class="track ph-def" data-q="16"></textarea></div>
+    <div class="question"><div class="q-num t-q17n">Savol 17</div><label class="q-label t-q17">Raqobatchilardan farqingiz nima?<span class="req">*</span></label><textarea placeholder="Javobingiz" class="track ph-def" data-q="17"></textarea></div>
+    <div class="question"><div class="q-num t-q18n">Savol 18</div><label class="q-label t-q18">Raqobatchilaringiz qaysi kanallarda reklama qiladi?<span class="req">*</span></label>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="18" value="Instagram"> Instagram</label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="18" value="Telegram"> Telegram</label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="18" value="Facebook"> Facebook</label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="18" value="YouTube"> YouTube</label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="18" value="Google Ads"> Google Ads</label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="18" value="OLX"> OLX / marketplace</label>
+      </div>
+    </div>
+    <div class="question"><div class="q-num t-q19n">Savol 19</div><label class="q-label t-q19">Raqobatchilar narxi siznikidan qancha farq qiladi?<span class="req">*</span></label>
+      <div class="radio-group">
+        <label class="radio-item"><input type="radio" name="q19" class="track" data-q="19" value="Arzonroq"> <span class="t-q19a">Ular arzonroq</span></label>
+        <label class="radio-item"><input type="radio" name="q19" class="track" data-q="19" value="Bir xil"> <span class="t-q19b">Taxminan bir xil</span></label>
+        <label class="radio-item"><input type="radio" name="q19" class="track" data-q="19" value="Qimmatroq"> <span class="t-q19c">Ular qimmatroq</span></label>
+        <label class="radio-item"><input type="radio" name="q19" class="track" data-q="19" value="Har xil"> <span class="t-q19d">Har xil — segmentga bog'liq</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 4: Sotuv jarayoni ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-sales"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+      <div class="section-title t-sec4-title">Sotuv jarayoni</div>
+    </div>
+    <div class="section-desc t-sec4-desc">Leaddan xaridorgacha bo'lgan yo'l</div>
+
+    <div class="question"><div class="q-num t-q20n">Savol 20</div><label class="q-label t-q20">Mijoz birinchi bog'langandan keyin qanday jarayon boshlanadi?<span class="req">*</span></label><div class="q-hint t-q20h">Masalan: qo'ng'iroq → konsultatsiya → ob'ektga tashrif → shartnoma</div><textarea placeholder="Javobingiz" class="track ph-def" data-q="20"></textarea></div>
+    <div class="question"><div class="q-num t-q21n">Savol 21</div><label class="q-label t-q21">Oyiga o'rtacha nechta lead (murojaat) keladi?<span class="req">*</span></label><input type="text" placeholder="Javobingiz" class="track ph-def" data-q="21"></div>
+    <div class="question"><div class="q-num t-q22n">Savol 22</div><label class="q-label t-q22">Leaddan sotuvga konversiya taxminan necha %?<span class="req">*</span></label><input type="text" placeholder="Masalan: 5-10%" class="track ph-q22" data-q="22"></div>
+    <div class="question"><div class="q-num t-q23n">Savol 23</div><label class="q-label t-q23">Qaror qabul qilish jarayoni qancha vaqt oladi?<span class="req">*</span></label><input type="text" placeholder="Masalan: 2 hafta, 1-2 oy" class="track ph-q23" data-q="23"></div>
+    <div class="question"><div class="q-num t-q24n">Savol 24</div><label class="q-label t-q24">Ob'ektga olib borish (ko'rsatish) qanchalik muhim?<span class="req">*</span></label>
+      <div class="radio-group">
+        <label class="radio-item"><input type="radio" name="q24" class="track" data-q="24" value="Juda muhim"> <span class="t-q24a">Juda muhim — ko'rgan odam sotib oladi</span></label>
+        <label class="radio-item"><input type="radio" name="q24" class="track" data-q="24" value="Muhim"> <span class="t-q24b">Muhim — lekin onlayn ham sotamiz</span></label>
+        <label class="radio-item"><input type="radio" name="q24" class="track" data-q="24" value="Kam muhim"> <span class="t-q24c">Kam muhim — ko'pi onlayn bo'ladi</span></label>
+      </div>
+    </div>
+    <div class="question"><div class="q-num t-q25n">Savol 25</div><label class="q-label t-q25">Sotuv bo'limingiz bormi? Necha kishi ishlaydi?<span class="req">*</span></label><input type="text" placeholder="Javobingiz" class="track ph-def" data-q="25"></div>
+    <div class="question"><div class="q-num t-q26n">Savol 26</div><label class="q-label t-q26">Mijozlar eng ko'p qaysi kunda va soatda murojaat qiladi?<span class="req">*</span></label><textarea placeholder="Masalan: dushanba-juma, 10:00-18:00" class="track ph-q26" data-q="26"></textarea></div>
+    <div class="question"><div class="q-num t-q27n">Savol 27</div><label class="q-label t-q27">Mijoz bilan qanday aloqa usuli ishlatiladi?<span class="req">*</span></label>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="27" value="Telefon"> <span class="t-q27a">Telefon qo'ng'iroq</span></label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="27" value="WhatsApp"> WhatsApp</label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="27" value="Telegram"> Telegram</label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="27" value="Instagram DM"> Instagram DM</label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="27" value="Yuzma-yuz"> <span class="t-q27e">Yuzma-yuz uchrashuv</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 5: Maqsad ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-goals"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+      <div class="section-title t-sec5-title">Maqsad va kutilgan natija</div>
+    </div>
+    <div class="section-desc t-sec5-desc">Marketing xizmatidan nimani kutasiz</div>
+
+    <div class="question"><div class="q-num t-q28n">Savol 28</div><label class="q-label t-q28">Oyiga nechta lead olishni xohlaysiz?<span class="req">*</span></label><input type="text" placeholder="Javobingiz" class="track ph-def" data-q="28"></div>
+    <div class="question"><div class="q-num t-q29n">Savol 29</div><label class="q-label t-q29">Marketing uchun oylik byudjet qancha?<span class="req">*</span></label><div class="q-hint t-q29h">Reklama + kontent ishlab chiqarish uchun</div><input type="text" placeholder="Javobingiz" class="track ph-def" data-q="29"></div>
+    <div class="question"><div class="q-num t-q30n">Savol 30</div><label class="q-label t-q30">Eng muhim maqsad nima?<span class="req">*</span></label>
+      <div class="radio-group">
+        <label class="radio-item"><input type="radio" name="q30" class="track" data-q="30" value="Lead"> <span class="t-q30a">Ko'proq lead olish</span></label>
+        <label class="radio-item"><input type="radio" name="q30" class="track" data-q="30" value="Brend"> <span class="t-q30b">Brend tanilishini oshirish</span></label>
+        <label class="radio-item"><input type="radio" name="q30" class="track" data-q="30" value="Sotuv"> <span class="t-q30c">Sotuvni ko'paytirish</span></label>
+        <label class="radio-item"><input type="radio" name="q30" class="track" data-q="30" value="Yangi loyiha"> <span class="t-q30d">Yangi loyihaga xaridor yig'ish</span></label>
+      </div>
+    </div>
+    <div class="question"><div class="q-num t-q31n">Savol 31</div><label class="q-label t-q31">Qaysi kanallarda marketing ishlashini xohlaysiz?<span class="req">*</span></label>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="31" value="Instagram"> Instagram (SMM + reklama)</label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="31" value="Facebook Ads"> Facebook Ads</label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="31" value="Google Ads"> Google Ads</label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="31" value="Telegram"> Telegram</label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="31" value="YouTube"> YouTube</label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="31" value="Tavsiya"> <span class="t-q31f">Barchasini tavsiya qiling</span></label>
+      </div>
+    </div>
+    <div class="question"><div class="q-num t-q32n">Savol 32</div><label class="q-label t-q32">Qanday muddatda birinchi natijalarni kutasiz?<span class="req">*</span></label>
+      <div class="radio-group">
+        <label class="radio-item"><input type="radio" name="q32" class="track" data-q="32" value="1-2 hafta"> <span class="t-q32a">1-2 hafta</span></label>
+        <label class="radio-item"><input type="radio" name="q32" class="track" data-q="32" value="1 oy"> <span class="t-q32b">1 oy ichida</span></label>
+        <label class="radio-item"><input type="radio" name="q32" class="track" data-q="32" value="2-3 oy"> <span class="t-q32c">2-3 oy</span></label>
+        <label class="radio-item"><input type="radio" name="q32" class="track" data-q="32" value="Ishonaman"> <span class="t-q32d">Tushunaman — vaqt kerak, sizga ishonaman</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 6: Kontent va brend ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-content"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+      <div class="section-title t-sec6-title">Kontent va brend</div>
+    </div>
+    <div class="section-desc t-sec6-desc">Vizual va brend materiali haqida</div>
+
+    <div class="question"><div class="q-num t-q33n">Savol 33</div><label class="q-label t-q33">Brend guideline / logo / ranglar to'plami bormi?<span class="req">*</span></label>
+      <div class="radio-group">
+        <label class="radio-item"><input type="radio" name="q33" class="track" data-q="33" value="Brend-buk"> <span class="t-q33a">Ha, tayyor brend-buk bor</span></label>
+        <label class="radio-item"><input type="radio" name="q33" class="track" data-q="33" value="Logo"> <span class="t-q33b">Faqat logo bor</span></label>
+        <label class="radio-item"><input type="radio" name="q33" class="track" data-q="33" value="Yo'q"> <span class="t-q33c">Hech narsa yo'q</span></label>
+      </div>
+    </div>
+    <div class="question"><div class="q-num t-q34n">Savol 34</div><label class="q-label t-q34">Professional foto/video materiallari bormi?<span class="req">*</span></label>
+      <div class="radio-group">
+        <label class="radio-item"><input type="radio" name="q34" class="track" data-q="34" value="Sifatli"> <span class="t-q34a">Ha, sifatli foto/video bor</span></label>
+        <label class="radio-item"><input type="radio" name="q34" class="track" data-q="34" value="Telefondan"> <span class="t-q34b">Telefondan olingan bor</span></label>
+        <label class="radio-item"><input type="radio" name="q34" class="track" data-q="34" value="Yo'q"> <span class="t-q34c">Yo'q, yangi suratga olish kerak</span></label>
+      </div>
+    </div>
+    <div class="question"><div class="q-num t-q35n">Savol 35</div><label class="q-label t-q35">Kompaniya rahbari kontentda qatnashishi mumkinmi?<span class="req">*</span></label>
+      <div class="radio-group">
+        <label class="radio-item"><input type="radio" name="q35" class="track" data-q="35" value="Ha"> <span class="t-q35a">Ha, tayyor</span></label>
+        <label class="radio-item"><input type="radio" name="q35" class="track" data-q="35" value="Cheklangan"> <span class="t-q35b">Ba'zan, cheklangan</span></label>
+        <label class="radio-item"><input type="radio" name="q35" class="track" data-q="35" value="Yo'q"> <span class="t-q35c">Yo'q, xohlamaydi</span></label>
+      </div>
+    </div>
+    <div class="question"><div class="q-num t-q36n">Savol 36</div><label class="q-label t-q36">Qanday ton/uslubda gaplashishni xohlaysiz?<span class="req">*</span></label>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="36" value="Rasmiy"> <span class="t-q36a">Rasmiy va professional</span></label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="36" value="Do'stona"> <span class="t-q36b">Do'stona va samimiy</span></label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="36" value="Premium"> <span class="t-q36c">Premium va hashamatli</span></label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="36" value="Oddiy"> <span class="t-q36d">Oddiy va tushunarli</span></label>
+      </div>
+    </div>
+    <div class="question"><div class="q-num t-q37n">Savol 37</div><label class="q-label t-q37">Kontentda qaysi tilni ishlatamiz?<span class="req">*</span></label>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="37" value="O'zbekcha"> <span class="t-q37a">O'zbekcha</span></label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="37" value="Ruscha"> <span class="t-q37b">Ruscha</span></label>
+        <label class="checkbox-item"><input type="checkbox" class="track" data-q="37" value="Ikkalasi"> <span class="t-q37c">Ikkalasi ham</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 7: Qo'shimcha ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-extra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div>
+      <div class="section-title t-sec7-title">Qo'shimcha ma'lumotlar</div>
+    </div>
+
+    <div class="question"><div class="q-num t-q38n">Savol 38</div><label class="q-label t-q38">Mijozlardan video-review yoki yozma fikrlar bormi?<span class="req">*</span></label>
+      <div class="radio-group">
+        <label class="radio-item"><input type="radio" name="q38" class="track" data-q="38" value="Ha"> <span class="t-q38a">Ha, bir nechta bor</span></label>
+        <label class="radio-item"><input type="radio" name="q38" class="track" data-q="38" value="Yig'ish mumkin"> <span class="t-q38b">Yo'q, lekin yig'ish mumkin</span></label>
+        <label class="radio-item"><input type="radio" name="q38" class="track" data-q="38" value="Yo'q"> <span class="t-q38c">Yo'q</span></label>
+      </div>
+    </div>
+    <div class="question"><div class="q-num t-q39n">Savol 39</div><label class="q-label t-q39">Yaqin 3-6 oyda yangi loyihalar rejalashtirilganmi?<span class="req">*</span></label>
+      <div class="radio-group">
+        <label class="radio-item"><input type="radio" name="q39" class="track" data-q="39" value="Ha"> <span class="t-q39a">Ha</span></label>
+        <label class="radio-item"><input type="radio" name="q39" class="track" data-q="39" value="Rejalashtirilmoqda"> <span class="t-q39b">Rejalashtirilmoqda, hali aniq emas</span></label>
+        <label class="radio-item"><input type="radio" name="q39" class="track" data-q="39" value="Yo'q"> <span class="t-q39c">Yo'q</span></label>
+      </div>
+    </div>
+    <div class="question"><div class="q-num t-q40n">Savol 40</div><label class="q-label t-q40">Mavsumiylik bormi? Qaysi oylarda sotuv ko'proq / kamroq?<span class="req">*</span></label><textarea placeholder="Javobingiz" class="track ph-def" data-q="40"></textarea></div>
+    <div class="question"><div class="q-num t-q41n">Savol 41</div><label class="q-label t-q41">Boshqa izoh yoki eslatmoqchi bo'lgan narsangiz bormi?</label><textarea placeholder="Erkin javob" class="track ph-q41" data-q="41"></textarea></div>
+  </div>
+
+  <button class="submit-btn" id="submitBtn" onclick="submitForm()">Javoblarni yuborish</button>
+</div>
+
+<div class="container success-msg" id="successMsg">
+  <div class="section" style="padding: 3rem 2rem; text-align: center;">
+    <h2 style="font-size: 22px; font-weight: 600; color: #1a6b4a; margin-bottom: 10px;" id="suc-title">Rahmat! Brief qabul qilindi</h2>
+    <p style="font-size: 14px; color: #777; line-height: 1.6;" id="suc-desc">Javoblaringiz muvaffaqiyatli yuborildi. Biz tez orada siz bilan bog'lanamiz.</p>
+  </div>
+</div>
+
+<div class="footer"><p><span class="brand">Namozov Production</span></p></div>
+
+<script>
+const T = {
+  uz: {
+    'h-title': 'Marketing Brief',
+    'h-desc': "Strategiyani to'g'ri ishlab chiqish uchun quyidagi savollarga to'liq va aniq javob bering.",
+    't-sec1-title': 'Mahsulot va narx siyosati', 't-sec1-desc': 'Kotejlar haqida batafsil ma\'lumot',
+    't-sec2-title': 'Maqsadli auditoriya', 't-sec2-desc': 'Kimga sotasiz va ularning xususiyatlari',
+    't-sec3-title': 'Raqobat muhiti', 't-sec3-desc': 'Bozordagi holatingiz va raqobatchilar',
+    't-sec4-title': 'Sotuv jarayoni', 't-sec4-desc': 'Leaddan xaridorgacha bo\'lgan yo\'l',
+    't-sec5-title': 'Maqsad va kutilgan natija', 't-sec5-desc': 'Marketing xizmatidan nimani kutasiz',
+    't-sec6-title': 'Kontent va brend', 't-sec6-desc': 'Vizual va brend materiali haqida',
+    't-sec7-title': 'Qo\'shimcha ma\'lumotlar',
+    't-q1n': 'Savol 1', 't-q1': 'Kompaniya qaysi segment(lar)da ishlaydi?',
+    't-q1a': 'Ekonom kotejlar', 't-q1b': 'O\'rta segment kotejlar', 't-q1c': 'Premium / lux kotejlar', 't-q1d': 'Townhouse / kvartira kompleks',
+    't-q2n': 'Savol 2', 't-q2': 'Qanday turdagi kotejlar qurasiz? (xonalar soni, maydon, qavatlar)',
+    't-q3n': 'Savol 3', 't-q3': 'Narx diapazoni qancha? (eng arzon — eng qimmat)',
+    't-q4n': 'Savol 4', 't-q4': 'Bo\'lib to\'lash / ipoteka / kredit imkoniyati bormi?',
+    't-q4a': 'Ha, o\'zimizning bo\'lib to\'lash tizimimiz bor', 't-q4b': 'Ha, bank ipotekasi bilan ishlaymiz', 't-q4c': 'Ikkalasi ham bor', 't-q4d': 'Yo\'q, faqat to\'liq to\'lov',
+    't-q5n': 'Savol 5', 't-q5': 'Bo\'lib to\'lash shartlari qanday? (muddat, boshlang\'ich to\'lov, foiz)',
+    't-q6n': 'Savol 6', 't-q6': 'Qurilish muddati qancha? (shartnomadan topshirishgacha)',
+    't-q7n': 'Savol 7', 't-q7': 'Qanday kafolatlar berasiz?',
+    't-q8n': 'Savol 8', 't-q8': 'Narxga nima kiradi? (yer, kommunikatsiya, mebel, ta\'mirlash)',
+    't-q9n': 'Savol 9', 't-q9': 'Eng ko\'p sotiladigan (mashhur) kotej turi qaysi?',
+    't-q10n': 'Savol 10', 't-q10': 'Asosiy xaridor kimlar? (yosh, jinsi, kasbi, oilaviy holati)',
+    't-q11n': 'Savol 11', 't-q11': 'Xaridorlar odatda qayerda yashaydi hozir?',
+    't-q11a': 'Toshkent shahri (ko\'p qavatli uy)', 't-q11b': 'Toshkent viloyati', 't-q11c': 'Boshqa viloyatlardan ko\'chib kelmoqchi', 't-q11d': 'Chet eldan qaytganlar',
+    't-q12n': 'Savol 12', 't-q12': 'Xaridor qanday muammoni hal qilmoqchi? Nima uchun kotej oladi?',
+    't-q13n': 'Savol 13', 't-q13': 'Xaridor qaror qabul qilishda eng ko\'p nimadan qo\'rqadi?',
+    't-q14n': 'Savol 14', 't-q14': 'Xaridorlar odatda qaysi kanallar orqali sizni topadi?',
+    't-q15n': 'Savol 15', 't-q15': 'Xaridor sizni tanlashdan oldin nechta kompaniyani solishtiradi?',
+    't-q15c': '5 tadan ko\'p', 't-q15d': 'Bilmayman',
+    't-q16n': 'Savol 16', 't-q16': 'Asosiy raqobatchilaringiz kimlar? (3-5 ta kompaniya nomi)',
+    't-q17n': 'Savol 17', 't-q17': 'Raqobatchilardan farqingiz nima?',
+    't-q18n': 'Savol 18', 't-q18': 'Raqobatchilaringiz qaysi kanallarda reklama qiladi?',
+    't-q19n': 'Savol 19', 't-q19': 'Raqobatchilar narxi siznikidan qancha farq qiladi?',
+    't-q19a': 'Ular arzonroq', 't-q19b': 'Taxminan bir xil', 't-q19c': 'Ular qimmatroq', 't-q19d': 'Har xil — segmentga bog\'liq',
+    't-q20n': 'Savol 20', 't-q20': 'Mijoz birinchi bog\'langandan keyin qanday jarayon boshlanadi?',
+    't-q20h': 'Masalan: qo\'ng\'iroq → konsultatsiya → ob\'ektga tashrif → shartnoma',
+    't-q21n': 'Savol 21', 't-q21': 'Oyiga o\'rtacha nechta lead (murojaat) keladi?',
+    't-q22n': 'Savol 22', 't-q22': 'Leaddan sotuvga konversiya taxminan necha %?',
+    't-q23n': 'Savol 23', 't-q23': 'Qaror qabul qilish jarayoni qancha vaqt oladi?',
+    't-q24n': 'Savol 24', 't-q24': 'Ob\'ektga olib borish (ko\'rsatish) qanchalik muhim?',
+    't-q24a': 'Juda muhim — ko\'rgan odam sotib oladi', 't-q24b': 'Muhim — lekin onlayn ham sotamiz', 't-q24c': 'Kam muhim — ko\'pi onlayn bo\'ladi',
+    't-q25n': 'Savol 25', 't-q25': 'Sotuv bo\'limingiz bormi? Necha kishi ishlaydi?',
+    't-q26n': 'Savol 26', 't-q26': 'Mijozlar eng ko\'p qaysi kunda va soatda murojaat qiladi?',
+    't-q27n': 'Savol 27', 't-q27': 'Mijoz bilan qanday aloqa usuli ishlatiladi?',
+    't-q27a': 'Telefon qo\'ng\'iroq', 't-q27e': 'Yuzma-yuz uchrashuv',
+    't-q28n': 'Savol 28', 't-q28': 'Oyiga nechta lead olishni xohlaysiz?',
+    't-q29n': 'Savol 29', 't-q29': 'Marketing uchun oylik byudjet qancha?',
+    't-q29h': 'Reklama + kontent ishlab chiqarish uchun',
+    't-q30n': 'Savol 30', 't-q30': 'Eng muhim maqsad nima?',
+    't-q30a': 'Ko\'proq lead olish', 't-q30b': 'Brend tanilishini oshirish', 't-q30c': 'Sotuvni ko\'paytirish', 't-q30d': 'Yangi loyihaga xaridor yig\'ish',
+    't-q31n': 'Savol 31', 't-q31': 'Qaysi kanallarda marketing ishlashini xohlaysiz?',
+    't-q31f': 'Barchasini tavsiya qiling',
+    't-q32n': 'Savol 32', 't-q32': 'Qanday muddatda birinchi natijalarni kutasiz?',
+    't-q32a': '1-2 hafta', 't-q32b': '1 oy ichida', 't-q32c': '2-3 oy', 't-q32d': 'Tushunaman — vaqt kerak, sizga ishonaman',
+    't-q33n': 'Savol 33', 't-q33': 'Brend guideline / logo / ranglar to\'plami bormi?',
+    't-q33a': 'Ha, tayyor brend-buk bor', 't-q33b': 'Faqat logo bor', 't-q33c': 'Hech narsa yo\'q',
+    't-q34n': 'Savol 34', 't-q34': 'Professional foto/video materiallari bormi?',
+    't-q34a': 'Ha, sifatli foto/video bor', 't-q34b': 'Telefondan olingan bor', 't-q34c': 'Yo\'q, yangi suratga olish kerak',
+    't-q35n': 'Savol 35', 't-q35': 'Kompaniya rahbari kontentda qatnashishi mumkinmi?',
+    't-q35a': 'Ha, tayyor', 't-q35b': 'Ba\'zan, cheklangan', 't-q35c': 'Yo\'q, xohlamaydi',
+    't-q36n': 'Savol 36', 't-q36': 'Qanday ton/uslubda gaplashishni xohlaysiz?',
+    't-q36a': 'Rasmiy va professional', 't-q36b': 'Do\'stona va samimiy', 't-q36c': 'Premium va hashamatli', 't-q36d': 'Oddiy va tushunarli',
+    't-q37n': 'Savol 37', 't-q37': 'Kontentda qaysi tilni ishlatamiz?',
+    't-q37a': 'O\'zbekcha', 't-q37b': 'Ruscha', 't-q37c': 'Ikkalasi ham',
+    't-q38n': 'Savol 38', 't-q38': 'Mijozlardan video-review yoki yozma fikrlar bormi?',
+    't-q38a': 'Ha, bir nechta bor', 't-q38b': 'Yo\'q, lekin yig\'ish mumkin', 't-q38c': 'Yo\'q',
+    't-q39n': 'Savol 39', 't-q39': 'Yaqin 3-6 oyda yangi loyihalar rejalashtirilganmi?',
+    't-q39a': 'Ha', 't-q39b': 'Rejalashtirilmoqda, hali aniq emas', 't-q39c': 'Yo\'q',
+    't-q40n': 'Savol 40', 't-q40': 'Mavsumiylik bormi? Qaysi oylarda sotuv ko\'proq / kamroq?',
+    't-q41n': 'Savol 41', 't-q41': 'Boshqa izoh yoki eslatmoqchi bo\'lgan narsangiz bormi?',
+    'submitBtn': 'Javoblarni yuborish',
+    'suc-title': 'Rahmat! Brief qabul qilindi',
+    'suc-desc': 'Javoblaringiz muvaffaqiyatli yuborildi. Biz tez orada siz bilan bog\'lanamiz.',
+    'ph-def': 'Javobingiz', 'ph-q2': 'Masalan: 2 qavatli, 4 xonali, 120 m²', 'ph-q3': 'Masalan: $45,000 dan $150,000 gacha',
+    'ph-q6': 'Masalan: 6-8 oy', 'ph-q8': 'Batafsil yozing', 'ph-q12': 'Masalan: kvartiradan chiqib kengroq joyga ko\'chmoqchi...',
+    'ph-q13': 'Masalan: sifatga ishonchsizlik, muddat buzilishi...', 'ph-q14': 'Masalan: Instagram, tanishlar orqali, Google...',
+    'ph-q22': 'Masalan: 5-10%', 'ph-q23': 'Masalan: 2 hafta, 1-2 oy', 'ph-q26': 'Masalan: dushanba-juma, 10:00-18:00', 'ph-q41': 'Erkin javob'
+  },
+  ru: {
+    'h-title': 'Маркетинговый бриф',
+    'h-desc': 'Для разработки правильной стратегии ответьте на все вопросы полно и точно.',
+    't-sec1-title': 'Продукт и ценовая политика', 't-sec1-desc': 'Подробная информация о коттеджах',
+    't-sec2-title': 'Целевая аудитория', 't-sec2-desc': 'Кому продаёте и их характеристики',
+    't-sec3-title': 'Конкурентная среда', 't-sec3-desc': 'Ваша позиция на рынке и конкуренты',
+    't-sec4-title': 'Процесс продаж', 't-sec4-desc': 'Путь от лида до покупателя',
+    't-sec5-title': 'Цели и ожидаемые результаты', 't-sec5-desc': 'Что ожидаете от маркетинговых услуг',
+    't-sec6-title': 'Контент и бренд', 't-sec6-desc': 'О визуальных и брендовых материалах',
+    't-sec7-title': 'Дополнительная информация',
+    't-q1n': 'Вопрос 1', 't-q1': 'В каком сегменте работает компания?',
+    't-q1a': 'Эконом коттеджи', 't-q1b': 'Средний сегмент', 't-q1c': 'Премиум / люкс', 't-q1d': 'Таунхаус / жилой комплекс',
+    't-q2n': 'Вопрос 2', 't-q2': 'Какие типы коттеджей строите? (комнаты, площадь, этажи)',
+    't-q3n': 'Вопрос 3', 't-q3': 'Ценовой диапазон? (минимум — максимум)',
+    't-q4n': 'Вопрос 4', 't-q4': 'Есть ли рассрочка / ипотека / кредит?',
+    't-q4a': 'Да, есть собственная рассрочка', 't-q4b': 'Да, работаем с банковской ипотекой', 't-q4c': 'Оба варианта есть', 't-q4d': 'Нет, только полная оплата',
+    't-q5n': 'Вопрос 5', 't-q5': 'Условия рассрочки? (срок, первоначальный взнос, процент)',
+    't-q6n': 'Вопрос 6', 't-q6': 'Срок строительства? (от договора до сдачи)',
+    't-q7n': 'Вопрос 7', 't-q7': 'Какие гарантии предоставляете?',
+    't-q8n': 'Вопрос 8', 't-q8': 'Что входит в стоимость? (земля, коммуникации, мебель, ремонт)',
+    't-q9n': 'Вопрос 9', 't-q9': 'Какой тип коттеджа продаётся лучше всего?',
+    't-q10n': 'Вопрос 10', 't-q10': 'Кто основной покупатель? (возраст, пол, профессия, семья)',
+    't-q11n': 'Вопрос 11', 't-q11': 'Где сейчас живут покупатели?',
+    't-q11a': 'Ташкент (многоэтажка)', 't-q11b': 'Ташкентская область', 't-q11c': 'Переезжают из других регионов', 't-q11d': 'Вернувшиеся из-за рубежа',
+    't-q12n': 'Вопрос 12', 't-q12': 'Какую проблему решает покупатель? Почему покупает коттедж?',
+    't-q13n': 'Вопрос 13', 't-q13': 'Чего больше всего боится покупатель при принятии решения?',
+    't-q14n': 'Вопрос 14', 't-q14': 'Через какие каналы покупатели обычно находят вас?',
+    't-q15n': 'Вопрос 15', 't-q15': 'Сколько компаний сравнивает покупатель перед выбором?',
+    't-q15c': 'Более 5', 't-q15d': 'Не знаю',
+    't-q16n': 'Вопрос 16', 't-q16': 'Кто ваши основные конкуренты? (3-5 компаний)',
+    't-q17n': 'Вопрос 17', 't-q17': 'Чем вы отличаетесь от конкурентов?',
+    't-q18n': 'Вопрос 18', 't-q18': 'В каких каналах рекламируются конкуренты?',
+    't-q19n': 'Вопрос 19', 't-q19': 'Насколько цены конкурентов отличаются от ваших?',
+    't-q19a': 'Они дешевле', 't-q19b': 'Примерно одинаково', 't-q19c': 'Они дороже', 't-q19d': 'По-разному — зависит от сегмента',
+    't-q20n': 'Вопрос 20', 't-q20': 'Какой процесс начинается после первого обращения клиента?',
+    't-q20h': 'Например: звонок → консультация → визит на объект → договор',
+    't-q21n': 'Вопрос 21', 't-q21': 'Сколько лидов (обращений) в среднем в месяц?',
+    't-q22n': 'Вопрос 22', 't-q22': 'Конверсия из лида в продажу примерно?',
+    't-q23n': 'Вопрос 23', 't-q23': 'Сколько времени занимает принятие решения?',
+    't-q24n': 'Вопрос 24', 't-q24': 'Насколько важен показ объекта в процессе продаж?',
+    't-q24a': 'Очень важно — увидевший покупает', 't-q24b': 'Важно — но продаём и онлайн', 't-q24c': 'Менее важно — большинство онлайн',
+    't-q25n': 'Вопрос 25', 't-q25': 'Есть ли отдел продаж? Сколько человек?',
+    't-q26n': 'Вопрос 26', 't-q26': 'В какие дни и часы клиенты обращаются чаще всего?',
+    't-q27n': 'Вопрос 27', 't-q27': 'Какой способ связи используется с клиентом?',
+    't-q27a': 'Телефонный звонок', 't-q27e': 'Личная встреча',
+    't-q28n': 'Вопрос 28', 't-q28': 'Сколько лидов хотите получать в месяц?',
+    't-q29n': 'Вопрос 29', 't-q29': 'Какой бюджет на маркетинг в месяц?',
+    't-q29h': 'На рекламу + производство контента',
+    't-q30n': 'Вопрос 30', 't-q30': 'Какая главная цель?',
+    't-q30a': 'Больше лидов', 't-q30b': 'Повысить узнаваемость бренда', 't-q30c': 'Увеличить продажи', 't-q30d': 'Привлечь покупателей на новый проект',
+    't-q31n': 'Вопрос 31', 't-q31': 'В каких каналах хотите вести маркетинг?',
+    't-q31f': 'Рекомендуйте все',
+    't-q32n': 'Вопрос 32', 't-q32': 'В какой срок ожидаете первые результаты?',
+    't-q32a': '1-2 недели', 't-q32b': 'В течение 1 месяца', 't-q32c': '2-3 месяца', 't-q32d': 'Понимаю — нужно время, доверяю вам',
+    't-q33n': 'Вопрос 33', 't-q33': 'Есть ли брендбук / логотип / цветовая палитра?',
+    't-q33a': 'Да, есть готовый брендбук', 't-q33b': 'Только логотип', 't-q33c': 'Ничего нет',
+    't-q34n': 'Вопрос 34', 't-q34': 'Есть ли профессиональные фото/видео материалы?',
+    't-q34a': 'Да, есть качественные фото/видео', 't-q34b': 'Есть снятые на телефон', 't-q34c': 'Нет, нужна новая съёмка',
+    't-q35n': 'Вопрос 35', 't-q35': 'Может ли руководитель участвовать в контенте?',
+    't-q35a': 'Да, готов', 't-q35b': 'Иногда, ограниченно', 't-q35c': 'Нет, не хочет',
+    't-q36n': 'Вопрос 36', 't-q36': 'В каком тоне/стиле хотите общаться?',
+    't-q36a': 'Официальный и профессиональный', 't-q36b': 'Дружелюбный и искренний', 't-q36c': 'Премиальный и роскошный', 't-q36d': 'Простой и понятный',
+    't-q37n': 'Вопрос 37', 't-q37': 'На каком языке будем вести контент?',
+    't-q37a': 'Узбекский', 't-q37b': 'Русский', 't-q37c': 'Оба языка',
+    't-q38n': 'Вопрос 38', 't-q38': 'Есть ли видео-отзывы или письменные отзывы от клиентов?',
+    't-q38a': 'Да, есть несколько', 't-q38b': 'Нет, но можно собрать', 't-q38c': 'Нет',
+    't-q39n': 'Вопрос 39', 't-q39': 'Планируются ли новые проекты в ближайшие 3-6 месяцев?',
+    't-q39a': 'Да', 't-q39b': 'Планируется, пока не точно', 't-q39c': 'Нет',
+    't-q40n': 'Вопрос 40', 't-q40': 'Есть ли сезонность? В какие месяцы продажи больше / меньше?',
+    't-q41n': 'Вопрос 41', 't-q41': 'Есть ли другие замечания или что хотите добавить?',
+    'submitBtn': 'Отправить ответы',
+    'suc-title': 'Спасибо! Бриф принят',
+    'suc-desc': 'Ваши ответы успешно отправлены. Мы свяжемся с вами в ближайшее время.',
+    'ph-def': 'Ваш ответ', 'ph-q2': 'Например: 2 этажа, 4 комнаты, 120 м²', 'ph-q3': 'Например: от $45,000 до $150,000',
+    'ph-q6': 'Например: 6-8 месяцев', 'ph-q8': 'Опишите подробно', 'ph-q12': 'Например: хочет переехать из квартиры в просторное жильё...',
+    'ph-q13': 'Например: недоверие к качеству, срыв сроков...', 'ph-q14': 'Например: Instagram, через знакомых, Google...',
+    'ph-q22': 'Например: 5-10%', 'ph-q23': 'Например: 2 недели, 1-2 месяца', 'ph-q26': 'Например: пн-пт, 10:00-18:00', 'ph-q41': 'Свободный ответ'
+  }
+};
+
+let currentLang = 'uz';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('btn-uz').classList.toggle('active', lang === 'uz');
+  document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+  const t = T[lang];
+  for (const key in t) {
+    if (key.startsWith('ph-')) {
+      document.querySelectorAll('.' + key).forEach(el => { el.placeholder = t[key]; });
+    } else {
+      const el = document.getElementById(key);
+      if (el) {
+        if (el.tagName === 'BUTTON') el.textContent = t[key];
+        else if (el.tagName === 'INPUT') el.placeholder = t[key];
+        else el.textContent = t[key];
+      }
+      document.querySelectorAll('.' + key).forEach(span => {
+        const req = span.querySelector('.req');
+        span.textContent = t[key];
+        if (req) span.appendChild(req);
+      });
+    }
+  }
+}
+
+const fields = document.querySelectorAll('.track');
+const total = fields.length;
+const progress = document.getElementById('progress');
+function updateProgress() {
+  let filled = 0;
+  fields.forEach(f => { if (f.type === 'checkbox' || f.type === 'radio') { if (f.checked) filled++; } else if (f.value.trim()) filled++; });
+  progress.style.width = Math.round((filled / total) * 100) + '%';
+}
+fields.forEach(f => { f.addEventListener('input', updateProgress); f.addEventListener('change', updateProgress); });
+
+const BOT_TOKEN = '8766882544:AAERTMW4d5emQPCzyJaKdE0QoJaH4d6Jh3A';
+const CHAT_ID = '1683842173';
+const qMap = {
+  '1':'Segment','2':'Kotej turlari','3':'Narx diapazoni','4':'To\'lov usuli','5':'Bo\'lib to\'lash shartlari',
+  '6':'Qurilish muddati','7':'Kafolatlar','8':'Narxga nima kiradi','9':'Eng mashhur tur',
+  '10':'Xaridor portret','11':'Xaridor joyi','12':'Xaridor muammosi','13':'Xaridor qo\'rquvi','14':'Sizni qanday topadi','15':'Solishtirish soni',
+  '16':'Raqobatchilar','17':'Farq','18':'Raqobatchi kanallari','19':'Raqobatchi narxi',
+  '20':'Sotuv jarayoni','21':'Oylik lead','22':'Konversiya','23':'Qaror vaqti','24':'Ob\'ekt ko\'rsatish','25':'Sotuv bo\'limi','26':'Murojaat vaqti','27':'Aloqa usuli',
+  '28':'Kutilgan lead','29':'Byudjet','30':'Maqsad','31':'Kanallar','32':'Natija muddati',
+  '33':'Brend guideline','34':'Foto/video','35':'Face/rahbar','36':'Brend ovozi','37':'Kontent tili',
+  '38':'Mijoz review','39':'Yangi loyihalar','40':'Mavsumiylik','41':'Qo\'shimcha'
+};
+
+async function submitForm() {
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = currentLang === 'uz' ? 'Yuborilmoqda...' : 'Отправляется...';
+  btn.disabled = true; btn.style.opacity = '0.7';
+
+  const data = {};
+  fields.forEach(f => {
+    const q = f.getAttribute('data-q'); if (!q) return;
+    if (f.type === 'checkbox') { if (!data[q]) data[q] = []; if (f.checked) data[q].push(f.value); }
+    else if (f.type === 'radio') { if (f.checked) data[q] = f.value; }
+    else { if (f.value.trim()) data[q] = f.value.trim(); }
+  });
+
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('uz-UZ') + ' ' + now.toLocaleTimeString('uz-UZ');
+  let msg = `📋 *YANGI BRIEF KELDI*\n📅 ${dateStr}\n🌐 Til: ${currentLang === 'uz' ? "O'zbekcha" : "Русский"}\n━━━━━━━━━━━━━━━━━━━━\n\n`;
+
+  const sections = [
+    { icon: '💰', title: 'MAHSULOT VA NARX', range: [1,9] },
+    { icon: '👥', title: 'MAQSADLI AUDITORIYA', range: [10,15] },
+    { icon: '⚔️', title: 'RAQOBAT MUHITI', range: [16,19] },
+    { icon: '🔄', title: 'SOTUV JARAYONI', range: [20,27] },
+    { icon: '🎯', title: 'MAQSAD VA NATIJA', range: [28,32] },
+    { icon: '🎨', title: 'KONTENT VA BREND', range: [33,37] },
+    { icon: '📎', title: 'QO\'SHIMCHA', range: [38,41] }
+  ];
+
+  sections.forEach(s => {
+    msg += `${s.icon} *${s.title}*\n`;
+    for (let i = s.range[0]; i <= s.range[1]; i++) {
+      const val = Array.isArray(data[i]) ? data[i].join(', ') : (data[i] || '—');
+      msg += `*${i}. ${qMap[i]}:* ${val}\n`;
+    }
+    msg += '\n';
+  });
+
+  msg += `━━━━━━━━━━━━━━━━━━━━\n✅ *Namozov Production Brief*`;
+
+  try {
+    const resp = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: CHAT_ID, text: msg, parse_mode: 'Markdown' })
+    });
+    const result = await resp.json();
+    if (result.ok) {
+      document.getElementById('formContainer').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else { throw new Error(result.description); }
+  } catch (err) {
+    console.error('Telegram xatolik:', err);
+    btn.textContent = currentLang === 'uz' ? 'Xatolik! Qayta urinib ko\'ring' : 'Ошибка! Попробуйте снова';
+    btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#d44';
+    setTimeout(() => { btn.textContent = T[currentLang]['submitBtn']; btn.style.background = '#1a6b4a'; }, 3000);
+  }
+}
+</script>
+</body>
+</html>
